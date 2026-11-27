@@ -1,10 +1,10 @@
-/* AYCHO module: rb-artifacts | owner: B | contract: v1 */
+/* ACHYO module: rb-artifacts | owner: B | contract: v1 */
 /* 产出物面板：列表 / 过滤 / 内建降级预览 / 下载 / 分享 / 删除
    依赖 store.artifacts + activeArtifactId；预览优先复用 registry('preview')，缺失走内建。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
   var els = null;                 // 面板 DOM 句柄
   var mounted = false;
@@ -155,7 +155,7 @@
     var sh = sharerOf();
     if (sh) {
       var r = null;
-      try { r = sh.share(art); } catch (e) { console.error('[aycho:artifacts] sharer', e); }
+      try { r = sh.share(art); } catch (e) { console.error('[achyo:artifacts] sharer', e); }
       if (r && typeof r.then === 'function') {
         toast('正在生成分享链接…');
         r.then(function (url) { applyShared(art, url || fallbackShareUrl(art)); })
@@ -206,7 +206,7 @@
         toast('已开始下载 ' + name, 'ok');
         return true;
       }
-    } catch (e) { console.error('[aycho:artifacts] download', e); }
+    } catch (e) { console.error('[achyo:artifacts] download', e); }
     toast('下载失败', 'err');
     return false;
   }
@@ -286,7 +286,7 @@
       var ok = true;
       if (typeof p.can === 'function') { try { ok = !!p.can(kindOf(art), art.mime); } catch (_) { ok = false; } }
       if (ok) {
-        try { p.open(art); return; } catch (e) { console.error('[aycho:artifacts] preview', e); }
+        try { p.open(art); return; } catch (e) { console.error('[achyo:artifacts] preview', e); }
       }
     }
     if (!A.ui || typeof A.ui.modal !== 'function') { toast('预览不可用', 'warn'); return; }

@@ -1,12 +1,12 @@
-/* AYCHO module: rb-cloud | 云端工作区桥
+/* ACHYO module: rb-cloud | 云端工作区桥
    把「项目文件」状态与服务器真实磁盘（/api/fs/*）双向绑定：
    · 启动时从 /api/fs/tree 拉真实文件树覆盖本地内置文件；
    · 之后 projectFiles 的每次变更（新建/改名/删除/IDE 保存）防抖 700ms 全量镜像到磁盘。
    这样 IDE 的 Ctrl+S = 真写服务端文件，终端里 cat 得到同一份内容。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
   var timer = null;
   var applying = false;

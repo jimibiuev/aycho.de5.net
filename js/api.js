@@ -1,5 +1,5 @@
 /* ============================================================
-   AYCHO module: api  |  真实后端客户端
+   ACHYO module: api  |  真实后端客户端
    与 server/ 统一网关（/api/health · /api/auth/* · /api/chat · /api/share）对接。
    · 同源部署（用 node server/terminal-server.js 打开页面）时，apiBase 自动指向当前域名；
    · file:// 双击打开时后端不可达，可在设置中心的「后端网关」填入基址接入；
@@ -7,7 +7,7 @@
    事件：api:ready {online, features} / api:unauthorized
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util || {};
   let features = {};
   let probed = false;
@@ -57,16 +57,16 @@
   }
 
   /* ---------------- 连通性探测 ---------------- */
-  /* 后端地址优先级：window.AYCHO_API_BASE（部署期注入） > localStorage aycho.apiBase（设置页手填） > 同源 */
+  /* 后端地址优先级：window.ACHYO_API_BASE（部署期注入） > localStorage achyo.apiBase（设置页手填） > 同源 */
   function rememberedBase() {
-    try { return String(localStorage.getItem('aycho.apiBase') || '').replace(/\/+$/, ''); } catch (e) { return ''; }
+    try { return String(localStorage.getItem('achyo.apiBase') || '').replace(/\/+$/, ''); } catch (e) { return ''; }
   }
   function rememberBase(url) {
-    try { if (url) localStorage.setItem('aycho.apiBase', url); else localStorage.removeItem('aycho.apiBase'); } catch (e) {}
+    try { if (url) localStorage.setItem('achyo.apiBase', url); else localStorage.removeItem('achyo.apiBase'); } catch (e) {}
   }
   function preferredTarget() {
     let v = '';
-    try { if (typeof window !== 'undefined' && window.AYCHO_API_BASE) v = String(window.AYCHO_API_BASE); } catch (e) {}
+    try { if (typeof window !== 'undefined' && window.ACHYO_API_BASE) v = String(window.ACHYO_API_BASE); } catch (e) {}
     if (!v) v = rememberedBase();
     return String(v).replace(/\/+$/, '');
   }

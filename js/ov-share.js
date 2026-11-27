@@ -1,10 +1,10 @@
-/* AYCHO module: js/ov-share | owner: C | contract: v1 */
-/* 分享浮层：链接生成 / 复制 / 停止；对外暴露 AYCHO.share={create,stop,list,resolve}
+/* ACHYO module: js/ov-share | owner: C | contract: v1 */
+/* 分享浮层：链接生成 / 复制 / 停止；对外暴露 ACHYO.share={create,stop,list,resolve}
    监听事件：artifact:share{id} / artifact:unshare{id} / share:create{id} / share:stop{slug}
    说明：slug 为 base62 随机 10 位；链接形如 <origin>/#/s/<slug>；刷新后仍可由 localStorage 解析 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

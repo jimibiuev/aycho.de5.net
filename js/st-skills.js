@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-skills | owner: C | contract: v1 */
+/* ACHYO module: js/st-skills | owner: C | contract: v1 */
 /* Skills：内置 5 个 + 三种导入方式（直链 / 仓库 / 本地文件） */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

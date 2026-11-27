@@ -1,9 +1,9 @@
-/* AYCHO module: js/ov-preview | owner: C | contract: v1 */
+/* ACHYO module: js/ov-preview | owner: C | contract: v1 */
 /* 预览侧边栏：480px 可拖宽、渲染态/源码态切换、下载/分享/关闭、元素选择入口
-   对外暴露 AYCHO.preview={open,close,toggle,isOpen}；默认源码态 */
+   对外暴露 ACHYO.preview={open,close,toggle,isOpen}；默认源码态 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

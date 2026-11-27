@@ -1,10 +1,10 @@
-/* AYCHO module: js/ov-picker | owner: C | contract: v1 */
-/* 元素选择：点击选中 / 矩形框选 / 自由圈选；对外暴露 AYCHO.picker={open,close,sync,setMode}
-   选中后触发自定义事件：AYCHO.bus.emit('ctx:pick', {selector, html, rect})，由 A 塞进输入框。
+/* ACHYO module: js/ov-picker | owner: C | contract: v1 */
+/* 元素选择：点击选中 / 矩形框选 / 自由圈选；对外暴露 ACHYO.picker={open,close,sync,setMode}
+   选中后触发自定义事件：ACHYO.bus.emit('ctx:pick', {selector, html, rect})，由 A 塞进输入框。
    Esc 退出并清理所有描边、标签与监听。 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function emit(ev, pl) { try { BUS().emit(ev, pl); } catch (e) {} }

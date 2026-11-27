@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-api | owner: C | contract: v1 */
+/* ACHYO module: js/st-api | owner: C | contract: v1 */
 /* API 配置：服务商 / 模型 / 从 API 拉取可用模型 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

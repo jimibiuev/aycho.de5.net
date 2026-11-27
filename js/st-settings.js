@@ -1,9 +1,9 @@
-/* AYCHO module: js/st-settings | owner: C | contract: v1 */
+/* ACHYO module: js/st-settings | owner: C | contract: v1 */
 /* 设置中心容器 + 7 页签路由 + 用户设置面板 */
 (function () {
   "use strict";
 
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   /* ---------------- 基础适配层（A/B 未加载时不报错） ---------------- */
   function BUS() { return A.bus || { on: function () {}, off: function () {}, once: function () {}, emit: function () {} }; }
@@ -152,7 +152,7 @@
       class: "st-panel", role: "dialog", "aria-modal": "true", "aria-label": "设置中心"
     });
     titleEl = h("h2", { class: "st-title", text: "设置" });
-    subEl = h("span", { class: "st-head-sub", text: "AYCHO" });
+    subEl = h("span", { class: "st-head-sub", text: "ACHYO" });
     var head = h("header", { class: "st-head" },
       h("button", { class: "st-icon-btn st-back", type: "button", "aria-label": "返回主界面", title: "返回", onclick: close }, icon("chevronLeft", 18)),
       titleEl,
@@ -199,9 +199,9 @@
     activeId = def.id;
     // 每个子页用独立标题（不再共用“设置中心”主标题）
     if (titleEl) titleEl.textContent = def.title || "设置";
-    if (subEl) subEl.textContent = "AYCHO 设置";
+    if (subEl) subEl.textContent = "ACHYO 设置";
     if (bodyEl) bodyEl.setAttribute("aria-label", def.title || "设置");
-    if (panelEl) panelEl.setAttribute("aria-label", (def.title || "设置") + " · AYCHO");
+    if (panelEl) panelEl.setAttribute("aria-label", (def.title || "设置") + " · ACHYO");
     while (bodyEl.firstChild) bodyEl.removeChild(bodyEl.firstChild);
     bodyEl.scrollTop = 0;
     var page = h("div", { class: "st-page" });
@@ -610,7 +610,7 @@
   function overviewPanel(page) {
     page.appendChild(h("div", { class: "st-card", style: { marginBottom: "12px" } },
       h("div", { class: "st-card-head" }, h("h3", { class: "st-card-title", text: "设置中心" })),
-      h("div", { class: "st-card-desc", text: "AYCHO 的全部设置分区。点任意一项进入对应分区，各分区都是独立可直达的地址。" })
+      h("div", { class: "st-card-desc", text: "ACHYO 的全部设置分区。点任意一项进入对应分区，各分区都是独立可直达的地址。" })
     ));
     var grid = h("div", { class: "st-ov-grid" });
     var list = panels();
@@ -619,7 +619,7 @@
         if (p.id === "home") return;
         var item = h("button", { class: "st-ov-item", type: "button", "aria-label": p.title, onclick: function () { show(p.id); } },
           h("span", { class: "st-ov-ico" }, icon(p.icon || "box", 17)),
-          h("span", { class: "st-ov-txt" }, h("b", { text: p.title || p.id }), h("span", { class: "st-ov-sub", text: "设置 · AYCHO" })),
+          h("span", { class: "st-ov-txt" }, h("b", { text: p.title || p.id }), h("span", { class: "st-ov-sub", text: "设置 · ACHYO" })),
           h("span", { class: "st-ov-arrow", text: "›" })
         );
         grid.appendChild(item);

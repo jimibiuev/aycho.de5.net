@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-general | owner: C | contract: v1 */
+/* ACHYO module: js/st-general | owner: C | contract: v1 */
 /* 通用设置：语言 / 标题 / Enter 行为 / 字号 / 密度 / 行号 / 侧边栏 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }
@@ -94,7 +94,7 @@
     var sizeVal = g.fontSize || 14;
     var sizeOut = h("span", { class: "st-tag", text: sizeVal + "px" });
     var range = h("input", { class: "st-range", type: "range", min: "12", max: "18", step: "1", value: String(sizeVal), "aria-label": "界面字号" });
-    var preview = h("div", { class: "st-preview", text: "预览：AYCHO 让自动化触手可及。" });
+    var preview = h("div", { class: "st-preview", text: "预览：ACHYO 让自动化触手可及。" });
     function paintSize(v) {
       sizeOut.textContent = v + "px";
       preview.style.fontSize = v + "px";

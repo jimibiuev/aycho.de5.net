@@ -1,14 +1,14 @@
-/* AYCHO module: js/danger | 危险指令二次核验闸门
+/* ACHYO module: js/danger | 危险指令二次核验闸门
  * 仅作用于 AI / 外部执行入口（A.bus 'terminal:run' 与 A.terminal.run）；
  * 用户在终端里手动敲的命令、以及用户点「运行」按钮触发的命令（byUser:true）不拦截。
  *
  * 命中危险规则时弹出爆红确认框，必须用「登录密码」或「邮箱验证码」核验身份后才会放行，
  * 也可选择「本会话始终允许」该条规则（会话级，刷新即失效）。
  *
- * 对外：AYCHO.danger.inspect(cmd) / guard(cmd, {byUser}) / allowOnceRule(why) / reset()
+ * 对外：ACHYO.danger.inspect(cmd) / guard(cmd, {byUser}) / allowOnceRule(why) / reset()
  */
 (function () {
-  var A = window.AYCHO || (window.AYCHO = {});
+  var A = window.ACHYO || (window.ACHYO = {});
   var RULES = [
     { id: 'rm-root', why: '递归删除根目录 / 家目录 / 通配路径', re: /\brm\s+(-\w+\s+)*(\/|~|\$HOME|\/\*)(\s|$)/i },
     { id: 'rm-rf', why: '递归强制删除文件（不可恢复）', re: /\brm\s+(-[a-zA-Z]*[rR][a-zA-Z]*[fF]|-[a-zA-Z]*[fF][a-zA-Z]*[rR])\b/i },

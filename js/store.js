@@ -1,10 +1,10 @@
 /* ============================================================
-   AYCHO module: store  |  owner: A(main)  |  contract: v1
+   ACHYO module: store  |  owner: A(main)  |  contract: v1
    全局状态 + 事件总线 + 模块注册表
    所有模块（A/B/C）只能通过本文件的 API 通信，禁止直接改他人状态
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
 
   /* ---------------- 事件总线 ---------------- */
   const handlers = new Map();
@@ -33,7 +33,7 @@
   A.bus = bus;
 
   /* ---------------- 状态 ---------------- */
-  const PERSIST_KEY = 'aycho.state.v1';
+  const PERSIST_KEY = 'achyo.state.v1';
 
   const initial = {
     /* 账号 */

@@ -1,9 +1,9 @@
 /* ============================================================
-   AYCHO module: utils + icons  |  owner: A(main)  |  contract: v1
+   ACHYO module: utils + icons  |  owner: A(main)  |  contract: v1
    DOM 助手 / 格式化 / 下载 / toast / 图标库（UI 图标 + 文件类型图标）
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = {};
 
   /* ---------------- DOM ---------------- */

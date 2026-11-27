@@ -5,8 +5,8 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06070b">
-<meta name="description" content="AYCHO — The agent can help you get everything done">
-<title>AYCHO · 文件</title>
+<meta name="description" content="ACHYO — The agent can help you get everything done">
+<title>ACHYO · 文件</title>
 <link rel="icon" href="./assets/ic_launcher_foreground.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/ic_launcher_foreground.png">
 
@@ -39,7 +39,7 @@
 </div>
 
 <!-- ══════════ 开屏动画（每次冷启动播放一次） ══════════ -->
-<div id="ax-boot" class="ax-boot" role="status" aria-label="正在启动 AYCHO">
+<div id="ax-boot" class="ax-boot" role="status" aria-label="正在启动 ACHYO">
   <div class="ax-boot__stage">
     <div class="ax-boot__halo"></div>
     <div class="ax-boot__mark">
@@ -47,11 +47,11 @@
       <span class="ax-boot__ring ax-boot__ring--2"></span>
       <span class="ax-boot__ring ax-boot__ring--3"></span>
       <span class="ax-boot__core">
-        <span class="ax-boot__element" role="img" aria-label="AYCHO"></span>
+        <span class="ax-boot__element" role="img" aria-label="ACHYO"></span>
       </span>
     </div>
     <div class="ax-boot__word">
-      <span class="ax-boot__name">AYCHO</span>
+      <span class="ax-boot__name">ACHYO</span>
       <span class="ax-boot__slogan">The agent can help you get everything done</span>
     </div>
     <div class="ax-boot__bar"><i></i></div>
@@ -84,12 +84,12 @@
 
 <!-- ══════════ 脚本（顺序固定：地基 → 兼容层 → A → B → C → 启动） ══════════ -->
 <script>/* 子目录入口：打开即直达对应功能，地址栏随面板同步 */
-window.AYCHO_ROUTE = "files"; window.AYCHO_SUBDIR = true;</script>
+window.ACHYO_ROUTE = "files"; window.ACHYO_SUBDIR = true;</script>
 <script src="./js/utils.js"></script>
 <script src="./js/store.js"></script>
 <script src="./js/compat.js"></script>
 <!-- 后端网关：部署期内置默认值，打开页面即自动连接，无需用户手填 -->
-<script>window.AYCHO_API_BASE = "https://aycho-gateway.onrender.com";</script>
+<script>window.ACHYO_API_BASE = "https://aycho-gateway.onrender.com";</script>
 <script src="./js/api.js"></script>
 <script src="./js/sync.js"></script>
 

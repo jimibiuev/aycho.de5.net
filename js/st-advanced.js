@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-advanced | owner: C | contract: v1 */
+/* ACHYO module: js/st-advanced | owner: C | contract: v1 */
 /* 高级设置：数值参数 / 开关 / 数据导出导入清除 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {}, export: null }; }
@@ -165,7 +165,7 @@
 
     root.appendChild(h("div", { class: "st-card" },
       h("div", { class: "st-card-head" }, h("h3", { class: "st-card-title", text: "数据" })),
-      h("div", { class: "st-card-desc", text: "全部数据存放在浏览器 localStorage（key: aycho.state.v1），不上传服务器。" }),
+      h("div", { class: "st-card-desc", text: "全部数据存放在浏览器 localStorage（key: achyo.state.v1），不上传服务器。" }),
       h("div", { class: "st-row st-row-wrap" },
         h("button", {
           class: "st-btn", type: "button", onclick: function () {
@@ -175,7 +175,7 @@
               data = {};
               ["authed", "user", "conversations", "activeConversationId", "messages", "providers", "activeModelId", "reasoning", "thinking", "agents", "activeAgentIds", "skills", "mcps", "memories", "artifacts", "projectFiles", "share", "ui", "settings"].forEach(function (k) { data[k] = get(k, null); });
             }
-            var ok = download("aycho-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(data, null, 2), "application/json");
+            var ok = download("achyo-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(data, null, 2), "application/json");
             toast(ok ? "已导出全部数据" : "导出失败", ok ? "ok" : "error");
           }
         }, txt("导出全部数据（JSON）")),
@@ -193,7 +193,7 @@
                   }
                   if (typeof ST().save === "function") ST().save();
                 } catch (e) {}
-                try { localStorage.removeItem("aycho.state.v1"); } catch (e) {}
+                try { localStorage.removeItem("achyo.state.v1"); } catch (e) {}
                 toast("已清除全部数据", "ok");
               });
             });

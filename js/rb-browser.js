@@ -1,11 +1,11 @@
-/* AYCHO module: rb-browser | owner: B | contract: v1 */
-/* 浏览器面板：地址栏 / 前进后退 / 刷新 / 收藏书签（localStorage aycho.browser.v1）/ 内嵌 iframe + 加载失败降级为外链提示。 */
+/* ACHYO module: rb-browser | owner: B | contract: v1 */
+/* 浏览器面板：地址栏 / 前进后退 / 刷新 / 收藏书签（localStorage achyo.browser.v1）/ 内嵌 iframe + 加载失败降级为外链提示。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
-  var MARKS_KEY = 'aycho.browser.v1';
+  var MARKS_KEY = 'achyo.browser.v1';
   var LOAD_TIMEOUT = 7000;
   var els = null;
   var mounted = false;
@@ -182,7 +182,7 @@
         if (b) return b;
       }
     } catch (_) {}
-    try { if (window.AYCHO_API_BASE) return String(window.AYCHO_API_BASE).replace(/\/+$/, ''); } catch (_) {}
+    try { if (window.ACHYO_API_BASE) return String(window.ACHYO_API_BASE).replace(/\/+$/, ''); } catch (_) {}
     return '';
   }
   function proxySrc(url) { return apiBase() + '/api/browser/proxy?url=' + encodeURIComponent(url); }

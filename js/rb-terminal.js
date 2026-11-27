@@ -1,10 +1,10 @@
-/* AYCHO module: rb-terminal | owner: B | contract: v1 */
+/* ACHYO module: rb-terminal | owner: B | contract: v1 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
-  var WS_OVERRIDE_KEY = 'aycho.term.ws';
+  var WS_OVERRIDE_KEY = 'achyo.term.ws';
   var ROOT = '/workspace';
   /* xterm 资源解析顺序：优先随包本地文件（file:// 离线可用），再 CDN 兜底（原约定终端 xterm 例外） */
   var XTERM_URLS = [
@@ -93,8 +93,8 @@
     // 否则候选 URL 里只剩同源（静态托管上不可能有 /pty），会误判"无后端"而降级成演示 Shell。
     try {
       var apiBase = '';
-      try { apiBase = String((typeof window !== 'undefined' && window.AYCHO_API_BASE) || ''); } catch (_) {}
-      if (!apiBase) { try { apiBase = String(localStorage.getItem('aycho.apiBase') || ''); } catch (_) {} }
+      try { apiBase = String((typeof window !== 'undefined' && window.ACHYO_API_BASE) || ''); } catch (_) {}
+      if (!apiBase) { try { apiBase = String(localStorage.getItem('achyo.apiBase') || ''); } catch (_) {} }
       if (!apiBase && A.api && typeof A.api.base === 'function') apiBase = String(A.api.base() || '');
       if (apiBase && /^https?:/i.test(apiBase)) {
         var u = new URL(apiBase);
@@ -194,7 +194,7 @@
     if (els.xtermHost) els.xtermHost.setAttribute('hidden', 'hidden');
     if (els.fallback) els.fallback.removeAttribute('hidden');
     if (!simLines.length) {
-      simPrint('AYCHO 演示 Shell —— 这不是真实终端', 'warn');
+      simPrint('ACHYO 演示 Shell —— 这不是真实终端', 'warn');
       simPrint('未连接到后端 /pty' + (why ? '（' + why + '）' : '') + '；以下命令仅在页面内模拟，不会在真实系统执行。', 'warn');
       simPrint('点击工具栏「重新连接」可重试真实终端；输入 help 查看演示命令。', 'dim');
       simPrint('');
@@ -257,13 +257,13 @@
       term.open(els.xtermHost);
       term.onData(function (d) { sendInput(d); });
       fit();
-      term.write('\u001b[38;5;111mAYCHO\u001b[0m 已连接到真实终端后端。\r\n');
+      term.write('\u001b[38;5;111mACHYO\u001b[0m 已连接到真实终端后端。\r\n');
       send({ type: 'init', cols: term.cols, rows: term.rows, cwd: ROOT });
       focusInput();
     });
   }
 
-  /* xterm 构造器解析：宿主可预置 AYCHO.xterm（本地自托管/测试注入） */
+  /* xterm 构造器解析：宿主可预置 ACHYO.xterm（本地自托管/测试注入） */
   function xtermCtor() {
     var m = A.xterm;
     if (m && typeof m.Terminal === 'function') return m.Terminal;
@@ -281,9 +281,9 @@
         if (xtermCtor()) { resolve(true); return; }
         if (i >= XTERM_URLS.length) { resolve(false); return; }
         var set = XTERM_URLS[i++];
-        if (set.css && !document.querySelector('link[data-aycho-xterm]')) {
+        if (set.css && !document.querySelector('link[data-achyo-xterm]')) {
           var link = document.createElement('link');
-          link.rel = 'stylesheet'; link.href = set.css; link.setAttribute('data-aycho-xterm', '1');
+          link.rel = 'stylesheet'; link.href = set.css; link.setAttribute('data-achyo-xterm', '1');
           document.head.appendChild(link);
         }
         var s = document.createElement('script');
@@ -444,7 +444,7 @@
 
   function promptLabel() {
     var c = sim.cwd === ROOT ? '~' : (sim.cwd.indexOf(ROOT + '/') === 0 ? '~' + sim.cwd.slice(ROOT.length) : sim.cwd);
-    return 'aycho:' + c + '$';
+    return 'achyo:' + c + '$';
   }
   function simPrompt() { simPrint(promptLabel() + ' ', 'accent'); }
   function simEcho(text, cls) { if (term) term.writeln(text); else simPrint(text, cls); }
@@ -687,7 +687,7 @@
         case 'tree': cmdTree(args); break;
         case 'clear': case 'cls': if (els.fallback) { while (els.fallback.firstChild) els.fallback.removeChild(els.fallback.firstChild); } simLines.length = 0; break;
         case 'date': simPrint(new Date().toLocaleString('zh-CN'), 'file'); break;
-        case 'whoami': simPrint('aycho (marvis sandbox)', 'file'); break;
+        case 'whoami': simPrint('achyo (marvis sandbox)', 'file'); break;
         case 'open': case 'edit': {
           if (!args.length) { simError('open: 缺少路径参数'); break; }
           var op = normalize(args[0]);
@@ -840,7 +840,7 @@
       try { ro = new ResizeObserver(function () { stableFit(); }); ro.observe(els.screen); } catch (_) { ro = null; }
     }
     if (mode === 'idle') connect();
-    else if (mode === 'sim') { setBadge('ok', 'AYCHO Shell'); status('ok', 'AYCHO Shell 已就绪'); }
+    else if (mode === 'sim') { setBadge('ok', 'ACHYO Shell'); status('ok', 'ACHYO Shell 已就绪'); }
     else if (mode === 'real') { setBadge('ok', '真实终端 · 已连接'); status('ok', '真实终端 · bash 已连接'); }
     setTimeout(function () { fit(); focusInput(); }, 60);
   }

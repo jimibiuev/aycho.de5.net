@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-mcp | owner: C | contract: v1 */
+/* ACHYO module: js/st-mcp | owner: C | contract: v1 */
 /* MCP：服务增删、启停、连接状态与测试连接 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

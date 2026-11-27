@@ -1,5 +1,5 @@
 /* ============================================================
-   AYCHO module: auth  |  账号：登录 / 注册 / 找回密码
+   ACHYO module: auth  |  账号：登录 / 注册 / 找回密码
    · 登录页极简：邮箱 + 密码 → 登录（一个按钮）
    · 注册页完整：邮箱 + 密码 + 确认密码 + 邮箱验证码
    · 子目录：/login/ 打开即登录页，/register/ 打开即注册页；
@@ -10,12 +10,12 @@
    ============================================================ */
 (function () {
   'use strict';
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util, el = U.el, icons = A.icons;
 
-  /* 子目录入口：window.AYCHO_AUTH_VIEW = login | register | reset */
+  /* 子目录入口：window.ACHYO_AUTH_VIEW = login | register | reset */
   const VIEW = (function () {
-    const v = String(window.AYCHO_AUTH_VIEW || '').toLowerCase();
+    const v = String(window.ACHYO_AUTH_VIEW || '').toLowerCase();
     return (v === 'register' || v === 'reset') ? v : 'login';
   })();
   const ABS = (typeof location !== 'undefined') && /^https?:$/.test(location.protocol);
@@ -79,7 +79,7 @@
     return el('div', { class: 'ax-auth__brand' },
       el('span', { class: 'ax-brand__logo' }, el('span', { text: 'A' })),
       el('div', null,
-        el('h1', { text: 'AYCHO' }),
+        el('h1', { text: 'ACHYO' }),
         el('p', { text: 'The agent can help you get everything done' })
       )
     );
@@ -245,7 +245,7 @@
     const codeRow = el('div', { class: 'ax-coderow' }, codeInput, sendBtn);
 
     const btn = el('button', { class: 'ax-auth__submit ax-auth__submit--primary ax-auth__submit--lg', type: 'button' },
-      el('span', { text: '注册并进入 AYCHO' }));
+      el('span', { text: '注册并进入 ACHYO' }));
     btn.addEventListener('click', () => submitRegister(btn));
     codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitRegister(btn); });
     pwd2.querySelector('input').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitRegister(btn); });
@@ -255,7 +255,7 @@
     back.addEventListener('click', () => openMode('login'));
 
     return el('div', { class: 'ax-auth__panel', dataset: { panel: 'register' } },
-      el('h2', { class: 'ax-auth__title', text: '创建 AYCHO 账号' }),
+      el('h2', { class: 'ax-auth__title', text: '创建 ACHYO 账号' }),
       el('p', { class: 'ax-auth__sub', text: '注册后账号保存在服务端，换设备 / 更新页面都无需重新注册' }),
       msgsNode(),
       el('div', { class: 'ax-auth__form' },
@@ -377,7 +377,7 @@
       finish(r.user);
     } catch (e) {
       S.checking = false;
-      setBusy(btn, false, '注册并进入 AYCHO');
+      setBusy(btn, false, '注册并进入 ACHYO');
       if (e && e.status === 409) {
         S.offerRegister = false;
         S.notice = '该邮箱已经注册过，请直接登录';

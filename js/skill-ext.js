@@ -1,8 +1,8 @@
-/* AYCHO module: js/skill-ext | owner: C | contract: v1 */
+/* ACHYO module: js/skill-ext | owner: C | contract: v1 */
 /* 技能扩展层：技能可以直接改写页面（挂载槽位 / 执行动作）；危险动作必须用户确认后才执行 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

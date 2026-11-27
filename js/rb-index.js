@@ -1,8 +1,8 @@
-/* AYCHO module: rb-index | owner: B | contract: v1 */
+/* ACHYO module: rb-index | owner: B | contract: v1 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
   var ORDER = ['home', 'terminal', 'artifacts', 'files', 'browser', 'ide'];
   var FALLBACK = {
@@ -21,12 +21,12 @@
   var pendingTimer = null;
   var statusState = { tone: 'off', text: '未连接' };
 
-  /* 子目录入口：/terminal/ 、/browser/ 等页面用 window.AYCHO_ROUTE 指定默认面板，
+  /* 子目录入口：/terminal/ 、/browser/ 等页面用 window.ACHYO_ROUTE 指定默认面板，
      并在切换面板时把地址栏同步成对应子目录，便于复制/分享该功能的直达链接 */
-  var rawRoute = (typeof window !== 'undefined' && typeof window.AYCHO_ROUTE === 'string') ? window.AYCHO_ROUTE : null;
+  var rawRoute = (typeof window !== 'undefined' && typeof window.ACHYO_ROUTE === 'string') ? window.ACHYO_ROUTE : null;
   /* 原始入口路由，支持 settings:<tab> / view:<name> / 面板 id；页面一加载即生效，避免首帧被右栏默认面板改写地址 */
   function routeTab() {
-    var r = window.AYCHO_ROUTE;
+    var r = window.ACHYO_ROUTE;
     rawRoute = r || null;
     if (!r) return null;
     if (r.indexOf('settings:') === 0 || r.indexOf('view:') === 0) return null;  // 非右栏面板入口
@@ -34,11 +34,11 @@
   }
   /* 各入口的独立页面标题（不再共用主标题） */
   var ROUTE_TITLE = {
-    home: 'AYCHO · 开始', terminal: 'AYCHO · 终端', browser: 'AYCHO · 浏览器',
-    files: 'AYCHO · 文件', artifacts: 'AYCHO · 产出物', ide: 'AYCHO · IDE',
-    settings: 'AYCHO · 设置', account: 'AYCHO · 账号', chat: 'AYCHO · 对话',
-    skills: 'AYCHO · 技能', mcp: 'AYCHO · MCP', memory: 'AYCHO · 记忆',
-    general: 'AYCHO · 通用', advanced: 'AYCHO · 高级'
+    home: 'ACHYO · 开始', terminal: 'ACHYO · 终端', browser: 'ACHYO · 浏览器',
+    files: 'ACHYO · 文件', artifacts: 'ACHYO · 产出物', ide: 'ACHYO · IDE',
+    settings: 'ACHYO · 设置', account: 'ACHYO · 账号', chat: 'ACHYO · 对话',
+    skills: 'ACHYO · 技能', mcp: 'ACHYO · MCP', memory: 'ACHYO · 记忆',
+    general: 'ACHYO · 通用', advanced: 'ACHYO · 高级'
   };
   function applyRouteTitle(name) {
     var t = ROUTE_TITLE[name];
@@ -53,7 +53,7 @@
     document.addEventListener('keydown', function () { userTouched = true; }, true);
   }
   function syncPath(id) {
-    if (!window.AYCHO_SUBDIR) return;
+    if (!window.ACHYO_SUBDIR) return;
     /* 从 settings:/account/ 这类「大路由」页面进入时，地址由大路由决定，不被右栏默认面板改写 */
     if (rawRoute && (rawRoute.indexOf('settings:') === 0 || rawRoute.indexOf('view:') === 0)) return;
     var name = SUBDIR[id];
@@ -65,10 +65,10 @@
 
   /* 会话即地址：/chat/{编号}/ 直达某条会话（复制地址即可分享该会话） */
   function syncChatPath() {
-    if (!window.AYCHO_SUBDIR) return;
+    if (!window.ACHYO_SUBDIR) return;
     if (!/\/$/.test(location.pathname)) return;
     /* 本页若声明了「固定大路由」（如 settings:home、ide、terminal），地址由该路由决定，不被会话地址顶掉 */
-    var route = rawRoute || window.AYCHO_ROUTE || '';
+    var route = rawRoute || window.ACHYO_ROUTE || '';
     if (route && String(route).indexOf('view:') !== 0) return;
     if (S('ui.view', '') !== 'chat') return;
     var cid = S('activeConversationId', '');
@@ -291,7 +291,7 @@
     if (typeof p.def.mount === 'function') {
       try { p.def.mount(p.el); }
       catch (e) {
-        console.error('[aycho:right-panel] mount ' + id, e);
+        console.error('[achyo:right-panel] mount ' + id, e);
         p.el.appendChild(el('div', { class: 'ax-empty' }, el('div', { text: '面板挂载失败：' + (e && e.message ? e.message : e) })));
       }
     }
@@ -301,7 +301,7 @@
     var p = panes[id];
     if (!p) return;
     if (p.mounted && typeof p.def.unmount === 'function') {
-      try { p.def.unmount(); } catch (e) { console.error('[aycho:right-panel] unmount ' + id, e); }
+      try { p.def.unmount(); } catch (e) { console.error('[achyo:right-panel] unmount ' + id, e); }
     }
     p.mounted = false;
     if (!keepEl && p.el && p.el.parentNode) p.el.parentNode.removeChild(p.el);

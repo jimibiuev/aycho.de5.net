@@ -1,10 +1,10 @@
-/* AYCHO module: rb-ide | owner: B | contract: v1 */
+/* ACHYO module: rb-ide | owner: B | contract: v1 */
 /* IDE 面板：文件侧栏 + 行号 / 语法高亮 / 当前行 / 幽灵提示 / Tab 缩进 + 自动配对 + Ctrl+S 保存。
    同时对外提供 A.ui.highlight(text,lang) 与 A.ui.highlightLines(text,lang)。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
   var ROOT = '/workspace';
   var INDENT = '  ';

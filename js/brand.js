@@ -1,10 +1,10 @@
-/* AYCHO brand layer: 开屏动画 / 素材自检 / 壳层接线 | owner: C | contract: v1 */
-/* 素材：assets/splash_wordmark.png、assets/splash_icon.png、assets/ic_launcher_foreground.png（来自官方仓库 aycho，本地引用） */
+/* ACHYO brand layer: 开屏动画 / 素材自检 / 壳层接线 | owner: C | contract: v1 */
+/* 素材：assets/splash_wordmark.png、assets/splash_icon.png、assets/ic_launcher_foreground.png（来自官方仓库 achyo，本地引用） */
 (function () {
   'use strict';
 
-  var A = window.AYCHO = window.AYCHO || {};
-  var brand = A.brand = A.brand || { name: 'aycho', version: 'web-1', assets: {}, assetsAllOk: false, ready: false };
+  var A = window.ACHYO = window.ACHYO || {};
+  var brand = A.brand = A.brand || { name: 'achyo', version: 'web-1', assets: {}, assetsAllOk: false, ready: false };
 
   var ASSETS = [
     { key: 'launcherIcon', src: './assets/ic_launcher_foreground.png', use: 'favicon / 顶栏图标(brand.css) / 主视觉徽标(brand.css) / 设置中心头部(settings.css) / 浮层头部(overlay.css)' },

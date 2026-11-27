@@ -1,8 +1,8 @@
-/* AYCHO module: js/st-memory | owner: C | contract: v1 */
+/* ACHYO module: js/st-memory | owner: C | contract: v1 */
 /* 记忆：列表 / 搜索 / 自动记忆开关 / 清空 / 从当前对话生成 */
 (function () {
   "use strict";
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
 
   function BUS() { return A.bus || { on: function () {}, emit: function () {} }; }
   function ST() { return A.store || { get: function () {}, set: function () {}, save: function () {} }; }

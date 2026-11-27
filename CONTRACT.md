@@ -1,4 +1,4 @@
-# AYCHO Web —— 三份并行开发的接口契约 v1（冻结）
+# ACHYO Web —— 三份并行开发的接口契约 v1（冻结）
 
 > 任何一份（A/B/C）都**不得修改**本文件约定的名称、事件名、挂载点、类名前缀。
 > 违反契约 = 合并失败。
@@ -6,7 +6,7 @@
 ## 0. 目录与归属
 
 ```
-aycho-web/
+achyo-web/
 ├── index.html              ← A 独占（B/C 禁止创建或修改）
 ├── css/
 │   ├── tokens.css          ← A 独占（设计变量，全员只读）
@@ -34,24 +34,24 @@ aycho-web/
 
 ## 1. 全局命名空间
 
-- 唯一全局变量：`window.AYCHO`（其余一律 IIFE 内部私有）。
+- 唯一全局变量：`window.ACHYO`（其余一律 IIFE 内部私有）。
 - 每个 JS 文件首行注释格式：
-  `/* AYCHO module: <name> | owner: <A|B|C> | contract: v1 */`
-- 所有模块必须写在 IIFE 内，且以 `window.AYCHO = window.AYCHO || {}` 开头（防止加载顺序问题）。
+  `/* ACHYO module: <name> | owner: <A|B|C> | contract: v1 */`
+- 所有模块必须写在 IIFE 内，且以 `window.ACHYO = window.ACHYO || {}` 开头（防止加载顺序问题）。
 - **禁止外部 CDN 依赖**（离线可用），唯一例外：B 的终端面板允许 CDN 引 `xterm`，但必须提供无 xterm 时的降级自绘终端。
 
 ## 2. 状态与总线（由 store.js 提供，只读使用）
 
 ```js
-AYCHO.store.get()                 // 全量 state
-AYCHO.store.get('ui.rightOpen')   // 点路径
-AYCHO.store.set('ui.rightOpen', true)
-AYCHO.store.set({ ui: { rightTab: 'ide' } })   // 顶层浅合并
-AYCHO.store.subscribe(e => {})    // 返回取消函数
+ACHYO.store.get()                 // 全量 state
+ACHYO.store.get('ui.rightOpen')   // 点路径
+ACHYO.store.set('ui.rightOpen', true)
+ACHYO.store.set({ ui: { rightTab: 'ide' } })   // 顶层浅合并
+ACHYO.store.subscribe(e => {})    // 返回取消函数
 
-AYCHO.bus.on(evt, fn) -> off
-AYCHO.bus.emit(evt, payload)
-AYCHO.bus.once(evt, fn)
+ACHYO.bus.on(evt, fn) -> off
+ACHYO.bus.emit(evt, payload)
+ACHYO.bus.once(evt, fn)
 ```
 
 ### state 结构（冻结字段，可自行扩展子字段，不可改名）
@@ -118,7 +118,7 @@ state:change {path,value} registry:add {kind,id,def}  registry:remove {kind,id}
 ## 3. 注册 API（挂载点约定）
 
 ```js
-AYCHO.register('right-panel', 'terminal', {
+ACHYO.register('right-panel', 'terminal', {
   title:'终端', icon:'terminal', order:10,
   mount(container){ /* 自己构建 DOM，绑事件 */ },
   unmount(){ /* 解绑 */ }
@@ -184,5 +184,5 @@ utils → store → icons(inline) → auth → shell → chat → boot
 - [ ] 双击 `index.html`（file://）能直接打开，无控制台报错。
 - [ ] 断网可用（无外部请求）。
 - [ ] 1440×900 与 390×844 两种视口下不溢出、不重叠。
-- [ ] 我的模块在**别人没加载**的情况下不报错（用 `AYCHO.registry.get` 判空）。
+- [ ] 我的模块在**别人没加载**的情况下不报错（用 `ACHYO.registry.get` 判空）。
 - [ ] 所有样式走 `var(--ax-*, fallback)`，tokens.css 缺失时也不崩。

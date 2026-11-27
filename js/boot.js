@@ -1,11 +1,11 @@
 /* ============================================================
-   AYCHO module: boot  |  owner: A(main)  |  contract: v1
+   ACHYO module: boot  |  owner: A(main)  |  contract: v1
    启动编排：开屏动画 → 状态恢复 → 挂载 A 模块 → 登录闸门
              → 右栏 / 设置中心桥接（B/C 缺席时自动兜底）
              → 全局事件接线 → 快捷键
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util, el = U.el, icons = A.icons, store = A.store, bus = A.bus;
 
   const mounted = { shell: false, chat: false };
@@ -571,7 +571,7 @@
     wire();
     syncRight();
     if (store.get('ui.rightOpen') && fbRight) renderFallbackRight();
-    try { window.dispatchEvent(new CustomEvent('aycho:ready', { detail: { version: A.VERSION } })); } catch (err) {}
+    try { window.dispatchEvent(new CustomEvent('achyo:ready', { detail: { version: A.VERSION } })); } catch (err) {}
     playBoot();
   }
 

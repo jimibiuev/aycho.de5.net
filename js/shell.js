@@ -1,14 +1,14 @@
 /* ============================================================
-   AYCHO module: shell  |  owner: A(main)  |  contract: v1
-   左侧边栏 / 顶栏 / 浮层菜单（AYCHO.menu，供 B/C 复用）/ 安装菜单
+   ACHYO module: shell  |  owner: A(main)  |  contract: v1
+   左侧边栏 / 顶栏 / 浮层菜单（ACHYO.menu，供 B/C 复用）/ 安装菜单
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util, el = U.el, icons = A.icons, store = A.store, bus = A.bus;
 
   /* ============================================================
      通用浮层菜单 —— 所有模块共用的弹出层实现
-     AYCHO.menu.open({ anchor, content, align:'left'|'right', width, onClose })
+     ACHYO.menu.open({ anchor, content, align:'left'|'right', width, onClose })
      ============================================================ */
   const menu = (() => {
     let current = null;
@@ -111,10 +111,10 @@
     );
     headToggle.addEventListener('click', () => { bus.emit('ui:left-toggle'); if (window.innerWidth > 900) { renderLeft(); renderTop(); } });
     const head = el('div', { class: 'ax-leftbar__head' },
-      el('button', { class: 'ax-brand', type: 'button', title: 'AYCHO', onclick: () => { A.chat && A.chat.goHome(); } },
+      el('button', { class: 'ax-brand', type: 'button', title: 'ACHYO', onclick: () => { A.chat && A.chat.goHome(); } },
         el('span', { class: 'ax-brand__logo' }, el('span', { text: 'A' })),
         el('span', { class: 'ax-brand__text' },
-          el('span', { class: 'ax-brand__name', text: 'AYCHO' }),
+          el('span', { class: 'ax-brand__name', text: 'ACHYO' }),
           el('span', { class: 'ax-brand__sub', text: 'agent workspace' })
         )
       ),
@@ -332,14 +332,14 @@
           const next = !store.get('ui.leftOpen');
           store.set('ui.leftOpen', next); renderLeft(); renderTop();
           /* 展开侧栏即进入「开始」启动页；仅当右栏未打开时唤醒，避免打断进行中的工作 */
-          if (next && !store.get('ui.rightOpen')) bus.emit('panel:open', { tab: window.AYCHO_ROUTE || 'home' });
+          if (next && !store.get('ui.rightOpen')) bus.emit('panel:open', { tab: window.ACHYO_ROUTE || 'home' });
         }
       }
     }));
 
     topHost.appendChild(el('div', { class: 'ax-topbar__title' },
       el('span', { html: icons.get(view === 'settings' ? 'settings' : view === 'chat' ? 'sparkles' : 'robot', 16) }),
-      el('span', { class: 'ax-truncate', text: view === 'settings' ? '设置中心' : (view === 'chat' ? (conv ? conv.title : '对话') : 'AYCHO 工作台') }),
+      el('span', { class: 'ax-truncate', text: view === 'settings' ? '设置中心' : (view === 'chat' ? (conv ? conv.title : '对话') : 'ACHYO 工作台') }),
       view === 'chat' && conv ? el('span', { class: 'ax-topbar__badge', text: '进行中' }) : null
     ));
 
@@ -350,7 +350,7 @@
       onclick: () => bus.emit('settings:open', { tab: store.get('ui.settingsTab') || 'user' })
     }));
 
-    const installBtn = el('button', { class: 'ax-iconbtn', type: 'button', title: '安装 AYCHO', html: icons.get('download', 17) });
+    const installBtn = el('button', { class: 'ax-iconbtn', type: 'button', title: '安装 ACHYO', html: icons.get('download', 17) });
     installBtn.addEventListener('click', () => openInstallMenu(installBtn));
     actions.appendChild(installBtn);
 
@@ -365,7 +365,7 @@
 
   /* ---------------- 安装菜单 ---------------- */
   const RELEASES = 'https://github.com/jimibiuev/aycho/releases';
-  const NPM_AGNES_AYCHO = 'npm i -g agnes-aycho';
+  const NPM_AGNES_ACHYO = 'npm i -g agnes-achyo';
   const NPM_AGNES_CODER = 'npm i -g agnes-coder';
 
   function codeLine(text, label) {
@@ -392,7 +392,7 @@
       el('div', { class: 'ax-install__hero' },
         el('span', { class: 'ax-brand__logo' }, el('span', { text: 'A' })),
         el('div', null,
-          el('div', { class: 'ax-install__title', text: '安装 AYCHO' }),
+          el('div', { class: 'ax-install__title', text: '安装 ACHYO' }),
           el('div', { class: 'ax-install__desc', text: '检测到 ' + os + ' · 选择适合你的安装方式' })
         )
       ),
@@ -410,15 +410,15 @@
           b.addEventListener('click', () => { window.open(RELEASES, '_blank', 'noopener'); U.toast('已在新标签打开下载页', 'ok'); });
           return b;
         })(),
-        isMobile ? el('p', { text: '当前为移动端浏览器：若已安装 AYCHO App，可在 App 内直接打开本工作台。' }) : null
+        isMobile ? el('p', { text: '当前为移动端浏览器：若已安装 ACHYO App，可在 App 内直接打开本工作台。' }) : null
       ),
 
-      /* 2. agnes-aycho */
+      /* 2. agnes-achyo */
       el('div', { class: 'ax-install__sect' },
-        el('h4', { text: '下载 agnes-aycho（本机 CLI）' }),
-        el('p', { text: '在本机终端安装 AYCHO 命令行，可让 Agent 直接读写你电脑上的文件与终端。' }),
-        codeLine(NPM_AGNES_AYCHO, 'npm'),
-        el('p', { text: 'Windows / macOS / Linux 通用，需先安装 Node.js ≥ 18；也可用 npx ' + NPM_AGNES_AYCHO.replace('npm i -g ', '') })
+        el('h4', { text: '下载 agnes-achyo（本机 CLI）' }),
+        el('p', { text: '在本机终端安装 ACHYO 命令行，可让 Agent 直接读写你电脑上的文件与终端。' }),
+        codeLine(NPM_AGNES_ACHYO, 'npm'),
+        el('p', { text: 'Windows / macOS / Linux 通用，需先安装 Node.js ≥ 18；也可用 npx ' + NPM_AGNES_ACHYO.replace('npm i -g ', '') })
       ),
 
       /* 3. agnes-coder */
@@ -438,9 +438,9 @@
 
       /* 5. 启动 */
       el('div', { class: 'ax-install__sect' },
-        el('h4', { text: '启动 AYCHO 模式' }),
-        el('p', { text: '以 AYCHO 工作台模式运行，自动连接当前会话。' }),
-        codeLine('agnes --aycho', 'run')
+        el('h4', { text: '启动 ACHYO 模式' }),
+        el('p', { text: '以 ACHYO 工作台模式运行，自动连接当前会话。' }),
+        codeLine('agnes --achyo', 'run')
       )
     );
 

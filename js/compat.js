@@ -1,14 +1,14 @@
 /* ============================================================
-   AYCHO module: compat  |  owner: A(main)  |  contract: v1
+   ACHYO module: compat  |  owner: A(main)  |  contract: v1
    三方合并兼容层：把 A 的 utils/store 能力补齐到 B/C 期望的命名空间，
    只做「新增别名与扩展」，不覆盖任何既有实现，保证 A 自身行为不变。
    依赖：js/utils.js、js/store.js 先于本文件加载。
    ============================================================ */
 (function () {
-  var A = (window.AYCHO = window.AYCHO || {});
+  var A = (window.ACHYO = window.ACHYO || {});
   var U = A.util || {};
 
-  /* ---------------- 1. toast 别名（B/C 统一调用 AYCHO.toast） ---------------- */
+  /* ---------------- 1. toast 别名（B/C 统一调用 ACHYO.toast） ---------------- */
   if (typeof A.toast !== 'function' && typeof U.toast === 'function') {
     A.toast = function (text, type) { return U.toast(text, type); };
   }
@@ -29,7 +29,7 @@
   /* ---------------- 3. 品牌素材清单（CSS 负责渲染，此处仅登记状态供 UI 探测） ---------------- */
   if (!A.brand) {
     A.brand = {
-      name: 'aycho',
+      name: 'achyo',
       version: 'web-1',
       assets: {
         launcherIcon: { src: './assets/ic_launcher_foreground.png', use: 'favicon / 顶栏图标 / 设置中心头部' },

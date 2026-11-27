@@ -1,5 +1,5 @@
 /* ============================================================
-   AYCHO module: sync  |  真实多端同步
+   ACHYO module: sync  |  真实多端同步
    登录后把工作台快照（会话 / 产出物 / 设置 / 记忆 / 智能体…）推到服务端，
    另一台设备用同一账号登录即可拉回，不再是「只喊口号」的同步。
    · 模型密钥永不上传：推送前剥离 providers[].keyRef
@@ -7,10 +7,10 @@
    事件：sync:state {status:'off'|'idle'|'syncing'|'ok'|'error', at, rev, message}
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util || {};
-  const PERSIST_KEY = 'aycho.state.v1';   // 与 store 保持一致
-  const META_KEY = 'aycho.sync.v1';
+  const PERSIST_KEY = 'achyo.state.v1';   // 与 store 保持一致
+  const META_KEY = 'achyo.sync.v1';
   let timer = null;
   let busy = false;
 

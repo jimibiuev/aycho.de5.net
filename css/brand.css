@@ -1,4 +1,4 @@
-/* AYCHO brand layer —— 品牌素材接线层 | 素材：assets/*.png（官方仓库本地化，禁止外链 CDN）
+/* ACHYO brand layer —— 品牌素材接线层 | 素材：assets/*.png（官方仓库本地化，禁止外链 CDN）
    职责边界（重要）：本层只提供「品牌素材基元」，不再定义应用壳与组件样式。
    应用壳 / 顶栏 / 按钮 / 卡片 / 消息 等一律由 base.css、shell.css、chat.css、
    panel-right.css、settings.css、overlay.css 负责，避免与设计系统重复定义造成覆盖冲突。

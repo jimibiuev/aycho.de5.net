@@ -1,11 +1,11 @@
-/* AYCHO module: js/ide-real | owner: B | contract: v1 */
+/* ACHYO module: js/ide-real | owner: B | contract: v1 */
 /* IDE 真实性层：把 IDE / 项目文件接到服务端真实工作区（/api/fs/*、/api/run）。
    · 打开 IDE 即拉取服务端目录（不再凭空列不存在的文件）
    · 保存 = 真写磁盘；运行 = 真执行（node / python3 / gcc / g++ / javac）
    · 后端不可达时明确显示「离线草稿」，不假装已落盘 */
 (function () {
   'use strict';
-  var A = window.AYCHO = window.AYCHO || {};
+  var A = window.ACHYO = window.ACHYO || {};
   var ROOT = '/workspace';
   var injected = false;
   var compilers = null;

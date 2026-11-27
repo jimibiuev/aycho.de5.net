@@ -1,13 +1,13 @@
-/* AYCHO module: rb-sharer | 真实分享（不再是假的 #/s/ 本地链接）
+/* ACHYO module: rb-sharer | 真实分享（不再是假的 #/s/ 本地链接）
    调服务端 POST /api/share，内容落盘 server/data/shares/<ID>.json，
    返回形如 https://<分享域名>/artifact/<ID> 的公开 HTML 链接。
    注册到 registry('sharer')，产出物面板的「分享」会自动走真实链路。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
-  var KEY = 'aycho.shareMap';   // { artifactId: {id, url, at} }
+  var KEY = 'achyo.shareMap';   // { artifactId: {id, url, at} }
 
   function S(p, d) { try { return A.store ? A.store.get(p, d) : d; } catch (e) { return d; } }
   function setS(p, v) { try { if (A.store) A.store.set(p, v); } catch (e) {} }
@@ -82,8 +82,8 @@
 
   function register() {
     if (!A.registry || !A.registry.register) return;
-    A.registry.register('sharer', 'aycho-server-sharer', {
-      id: 'aycho-server-sharer',
+    A.registry.register('sharer', 'achyo-server-sharer', {
+      id: 'achyo-server-sharer',
       order: 1,
       online: online,
       share: share,

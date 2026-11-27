@@ -1,12 +1,12 @@
 /* ============================================================
-   AYCHO module: chat  |  owner: A(main)  |  contract: v1
+   ACHYO module: chat  |  owner: A(main)  |  contract: v1
    主页 / 液态输入框 / 对话页（消息流 · 思考动画 · 步骤 · 产出物 · diff）/ 分享路由
    事件：chat:new chat:select chat:deleted chat:title chat:send
          msg:append msg:stream msg:update msg:done msg:tool msg:stop
          model:change reasoning:change thinking:toggle artifact:add
    ============================================================ */
 (function () {
-  const A = (window.AYCHO = window.AYCHO || {});
+  const A = (window.ACHYO = window.ACHYO || {});
   const U = A.util, el = U.el, icons = A.icons, store = A.store, bus = A.bus;
 
   const AGENT_PALETTE = ['#7c9cff', '#f472b6', '#34d399', '#22d3ee', '#fbbf24', '#a78bfa', '#fb923c', '#60a5fa'];
@@ -20,7 +20,7 @@
     if (!(store.get('providers') || []).length) {
       store.set('providers', [
         {
-          id: 'p_aycho', name: 'AYCHO 云端（服务端已配置）', baseUrl: 'https://apihub.agnes-ai.com/v1', keyRef: '', models: [
+          id: 'p_achyo', name: 'ACHYO 云端（服务端已配置）', baseUrl: 'https://apihub.agnes-ai.com/v1', keyRef: '', models: [
             { id: 'agnes-3.0-flash', label: 'agnes-3.0-flash', enabled: true }
           ]
         },
@@ -41,7 +41,7 @@
     }
     if (!(store.get('agents') || []).length) {
       store.set('agents', [
-        { id: 'main', name: 'AYCHO Core', desc: '主 AI · 任务编排', color: 'orb', builtin: true },
+        { id: 'main', name: 'ACHYO Core', desc: '主 AI · 任务编排', color: 'orb', builtin: true },
         { id: 'file', name: '文件 Agent', desc: '本地文件搜索与读写', color: '#7c9cff', builtin: true },
         { id: 'app', name: '应用 Agent', desc: 'App 安装与自动化操作', color: '#f472b6', builtin: true },
         { id: 'computer', name: '电脑 Agent', desc: '系统配置与终端', color: '#34d399', builtin: true },
@@ -911,10 +911,10 @@
       el('div', { class: 'ax-home__mark' },
         el('span', { class: 'ax-boot__ring ax-boot__ring--1' }),
         el('span', { class: 'ax-boot__ring ax-boot__ring--2' }),
-        el('span', { class: 'ax-boot__core' }, el('span', { class: 'ax-boot__element', role: 'img', 'aria-label': 'AYCHO' }))
+        el('span', { class: 'ax-boot__core' }, el('span', { class: 'ax-boot__element', role: 'img', 'aria-label': 'ACHYO' }))
       ),
       el('h2', { class: 'ax-home__title', html: 'The agent can help you <em>get everything done</em>' }),
-      el('p', { class: 'ax-home__sub', text: '说一句话，AYCHO 会自己拆任务、选工具、动手做完。' }),
+      el('p', { class: 'ax-home__sub', text: '说一句话，ACHYO 会自己拆任务、选工具、动手做完。' }),
       composer,
       chips
     );
@@ -954,7 +954,7 @@
       chatInner.appendChild(el('div', { class: 'ax-empty' },
         el('span', { html: icons.get('sparkles', 26) }),
         el('span', { text: '这是一个新对话' }),
-        el('span', { class: 'ax-hint', text: '在下方输入指令，AYCHO 会协调 Agent 一起完成' })
+        el('span', { class: 'ax-hint', text: '在下方输入指令，ACHYO 会协调 Agent 一起完成' })
       ));
       return;
     }
@@ -988,7 +988,7 @@
 
     if (!isUser) {
       body.appendChild(el('div', { class: 'ax-msg__name' },
-        el('b', { text: msg.name || (msg.role === 'agent' ? 'Agent' : 'AYCHO') }),
+        el('b', { text: msg.name || (msg.role === 'agent' ? 'Agent' : 'ACHYO') }),
         msg.sub ? el('span', { class: 'ax-hint', text: msg.sub }) : null,
         el('span', { class: 'ax-msg__meta', text: U.fmtClock(msg.ts || Date.now()) })
       ));
@@ -1290,7 +1290,7 @@
   }
 
   const SYSTEM_PROMPT = [
-    '你是 AYCHO 工作台的执行智能体，运行在用户本机的 AYCHO 工作台内，通过工作区（/workspace）与用户协作。',
+    '你是 ACHYO 工作台的执行智能体，运行在用户本机的 ACHYO 工作台内，通过工作区（/workspace）与用户协作。',
     '风格要求：使用简体中文，结论先行，动作明确，绝不空泛；不要输出与任务无关的客套话。',
     '能力边界：你能真实调用终端、读写工作区文件、联网检索与操作浏览器；无法执行的操作要直接说明原因，禁止假装执行。需要打开网页、执行命令、读写文件时，直接输出动作标记（见下），前端会自动执行。',
     '动作标记（前端会自动解析并执行，你只需输出，不要假装已执行）：',
@@ -1388,7 +1388,7 @@
         if (f2) name = f2[1];
       }
       const ext = LANG_EXT[lang.toLowerCase()] || lang.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (!name) name = 'aycho-output-' + i + '.' + (ext || 'txt');
+      if (!name) name = 'achyo-output-' + i + '.' + (ext || 'txt');
       else name = name.split(/[\\/]/).pop();
       if (name && !/\.[a-z0-9]{1,8}$/i.test(name)) name = name + '.' + (ext || 'txt');
       if (used[name]) name = name.replace(/(\.[a-z0-9]+)$/i, '-' + i + '$1');
@@ -1429,7 +1429,7 @@
       { kind: 'write', label: '解析产出物与文件变更', status: 'todo' }
     ];
     pushMessage(convId, {
-      id: msgId, convId, role: 'assistant', name: 'AYCHO', sub: modelLabel(modelId),
+      id: msgId, convId, role: 'assistant', name: 'ACHYO', sub: modelLabel(modelId),
       text: '', reason: '', ts: Date.now(), streaming: true, steps: steps.slice(), stepsOpen: false, real: true
     });
     if (store.get('ui.view') === 'chat') { paintMessages(); scrollToEnd(true); }
@@ -1641,7 +1641,7 @@
     const mainId = U.uid('m');
     const plan = buildPlan(text, useAgents, attachments);
     pushMessage(convId, {
-      id: mainId, convId, role: 'assistant', name: 'AYCHO', sub: modelLabel(store.get('activeModelId')),
+      id: mainId, convId, role: 'assistant', name: 'ACHYO', sub: modelLabel(store.get('activeModelId')),
       text: '', ts: Date.now(), streaming: true,
       steps: plan.map((p) => ({ label: p.label, status: 'todo' })), stepsOpen: false
     });
@@ -1777,13 +1777,13 @@
     const out = [];
     const now = Date.now();
     if (/(ppt|演示|幻灯片)/i.test(text)) {
-      out.push({ id: U.uid('a'), name: 'AYCHO_介绍.pptx', path: '/workspace/output/AYCHO_介绍.pptx', kind: 'PPT', mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', size: 184320, content: '', createdAt: now });
+      out.push({ id: U.uid('a'), name: 'ACHYO_介绍.pptx', path: '/workspace/output/ACHYO_介绍.pptx', kind: 'PPT', mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', size: 184320, content: '', createdAt: now });
     }
     if (/(pdf|导出)/i.test(text)) {
       out.push({ id: U.uid('a'), name: '导出结果.pdf', path: '/workspace/output/导出结果.pdf', kind: 'PDF', mime: 'application/pdf', size: 96256, content: '', createdAt: now });
     }
     if (/(代码|重构|js|html|函数|组件)/i.test(text)) {
-      out.push({ id: U.uid('a'), name: 'aycho-patch.js', path: '/workspace/output/aycho-patch.js', kind: 'JavaScript', mime: 'text/javascript', size: 4210, content: '// AYCHO 生成的补丁\n', createdAt: now });
+      out.push({ id: U.uid('a'), name: 'achyo-patch.js', path: '/workspace/output/achyo-patch.js', kind: 'JavaScript', mime: 'text/javascript', size: 4210, content: '// ACHYO 生成的补丁\n', createdAt: now });
     }
     if (/(周报|总结|文档|简历|报告)/i.test(text)) {
       out.push({ id: U.uid('a'), name: '成果报告.md', path: '/workspace/output/成果报告.md', kind: 'Markdown', mime: 'text/markdown', size: 3180, content: '# 成果报告\n', createdAt: now });
@@ -1797,7 +1797,7 @@
   function makeDiff(text) {
     if (!/(代码|重构|js|html|函数|组件|改一下)/i.test(text || '')) return null;
     return {
-      path: 'aycho-web/js/chat.js',
+      path: 'achyo-web/js/chat.js',
       add: 6, del: 3,
       lines: [
         { t: 'ctx', n: 12, s: 'function doSend(ta, filesRow) {' },
@@ -1878,7 +1878,7 @@
 
     const bar = el('div', { class: 'ax-sharepage__bar' },
       el('span', { class: 'ax-brand__logo', style: { width: '26px', height: '26px' } }, el('span', { style: { fontSize: '13px' }, text: 'A' })),
-      el('span', { class: 'ax-truncate', text: local ? (local.name || 'AYCHO 分享') : '分享内容' }),
+      el('span', { class: 'ax-truncate', text: local ? (local.name || 'ACHYO 分享') : '分享内容' }),
       el('span', { class: 'ax-topbar__badge', text: local && local.remote ? '服务端分享 · 只读' : '只读分享' }),
       el('span', { class: 'ax-span' }),
       el('button', { class: 'ax-btn', type: 'button', onclick: () => { location.hash = ''; host.hidden = true; } }, el('span', { text: '返回工作台' }))
@@ -1895,7 +1895,7 @@
       A.share.fetch(slug).then((rec) => {
         body.innerHTML = '';
         if (rec) {
-          bar.children[1].textContent = rec.name || 'AYCHO 分享';
+          bar.children[1].textContent = rec.name || 'ACHYO 分享';
           bar.children[2].textContent = '服务端分享 · 只读';
           paintShare(body, rec);
         } else paintShareMissing(body, slug);

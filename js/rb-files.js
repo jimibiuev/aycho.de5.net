@@ -1,10 +1,10 @@
-/* AYCHO module: rb-files | owner: B | contract: v1 */
+/* ACHYO module: rb-files | owner: B | contract: v1 */
 /* 项目文件面板：目录树 / 新建 / 重命名 / 删除 / 搜索 / 底部预览 / 打开到 IDE。
    数据源 store.projectFiles[{id,path,kind,content,updatedAt}]，根为 /workspace（隐含，不落库）。 */
 (function () {
   'use strict';
-  window.AYCHO = window.AYCHO || {};
-  var A = window.AYCHO;
+  window.ACHYO = window.ACHYO || {};
+  var A = window.ACHYO;
 
   var ROOT = '/workspace';
   var els = null;
